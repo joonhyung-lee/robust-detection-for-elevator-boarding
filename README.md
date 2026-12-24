@@ -1,13 +1,13 @@
-# Robust Detection for Autonomous Elevator Boarding using a Mobile Manipulator
+![The robot navigates to the elevator, calls it, boards, and selects a floor](assets/teaser.png)
 
-**Accepted at ACPR 2023**
+# Robust Detection for Autonomous Elevator Boarding using a Mobile Manipulator
 
 Seungyoun Shin<sup>1</sup>, Joonhyung Lee<sup>1</sup>, Junhyug Noh<sup>2</sup>, Sungjoon Choi<sup>1</sup><br>
 <sup>1</sup> Korea University, <sup>2</sup> Ewha Womans University
 
-[Project page](https://joonhyung-lee.github.io/robust-detection-for-elevator-boarding/) | [Interactive demo](https://joonhyung-lee.github.io/robust-detection-for-elevator-boarding/#interactive-demo) | [Paper](https://link.springer.com/chapter/10.1007/978-3-031-47634-1_2)
+**Accepted to ACPR 2023**
 
-![The robot navigates to the elevator, calls it, boards, and selects a floor](assets/teaser.png)
+[Project page](https://joonhyung-lee.github.io/robust-detection-for-elevator-boarding/) | [Interactive demo](https://joonhyung-lee.github.io/robust-detection-for-elevator-boarding/#interactive-demo) | [Paper](https://link.springer.com/chapter/10.1007/978-3-031-47634-1_2)
 
 ## Quick start
 
