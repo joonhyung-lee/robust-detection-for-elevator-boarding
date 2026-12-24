@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevator boarding simulation</title>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #000; font: 400 14px/1.4 Montserrat, "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+#stage { position: relative; flex: 1; min-height: 0; border: 1px solid #e2e4e7; border-radius: 6px; overflow: hidden; background: #f4f5f6; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#view:active { cursor: grabbing; }
+#inset { position: absolute; top: 12px; left: 12px; width: clamp(176px, 27%, 330px); aspect-ratio: 4 / 3; border: 1px solid #b4bac1; pointer-events: none; }
+#marks { width: 100%; height: 100%; display: block; }
+#lens { position: absolute; left: -1px; top: 100%; margin-top: 5px; padding: 1px 7px; font-size: 12px; white-space: nowrap; }
+#now { position: absolute; top: 12px; right: 12px; padding: 7px 12px; text-align: right; pointer-events: none; }
+#now, #lens { background: rgb(255 255 255 / .86); border: 1px solid #d9dce0; border-radius: 6px; }
+#step { font-size: 20px; line-height: 1.25; }
+#message { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: 80%; padding: 10px 16px; background: #fff; border: 1px solid #d9dce0; border-radius: 6px; }
+#bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 2px 6px; }
+#floors { display: flex; align-items: center; gap: 4px; }
+#floors span { margin-right: 6px; }
+#player { flex: 1 1 340px; display: flex; align-items: center; gap: 10px; }
+button { height: 36px; min-width: 36px; padding: 0 10px; font: inherit; color: #000; background: #fff; border: 1px solid #d3d7dc; border-radius: 6px; cursor: pointer; }
+button:hover { background: #f4f6f8; }
+button[aria-pressed="true"] { background: #dce9f8; border-color: #8fb3dd; }
+#play { width: 66px; }
+#time { min-width: 0; flex: 1; height: 36px; margin: 0; accent-color: #2f6db5; cursor: pointer; }
+#clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+:focus-visible { outline: 2px solid #1f62b5; outline-offset: 2px; }
+#view:focus-visible { outline-offset: -3px; }
+small { padding: 0 2px 4px; font-size: 12px; color: #555; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  #floors { width: 100%; }
+  #floors span { position: absolute; clip-path: inset(50%); }
+  #floors button { flex: 1; min-width: 0; padding: 0; }
+  #player { flex: 1 1 100%; min-width: 0; gap: 8px; }
+  #time { width: 0; }
+  #inset { width: 40%; }
+  #now { max-width: 52%; padding: 5px 8px; }
+  #step { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" tabindex="0" role="application" aria-label="3D view of the robot and the elevator. Drag to orbit. Arrow keys pan, Shift and arrow keys orbit."></canvas>
+  <div id="inset" hidden><canvas id="marks" role="img" aria-label="Robot view with outlines of the door, the floor display and the target button"></canvas><div id="lens"></div></div>
+  <div id="now" hidden><div id="step"></div><div id="status"></div></div>
+  <div id="message" role="status">Loading the simulation</div>
+</div>
+<div id="bar">
+  <div id="floors" role="group" aria-label="Destination floor"><span>Go to floor</span></div>
+  <div id="player">
+    <button id="play" type="button">Play</button>
+    <input id="time" type="range" min="0" max="1" step="0.1" value="0" aria-label="Time in the simulation">
+    <span id="clock"></span>
+    <button id="follow" type="button" aria-pressed="true" title="Move the camera with the robot">Follow</button>
+  </div>
+</div>
+<small>Recorded MuJoCo simulation. Outlines come from the simulator state, not from the trained detector.</small>
+<noscript>This demo needs JavaScript.</noscript>
+<script type="module" src="app.js" onerror="document.getElementById('message').textContent = 'The demo files could not be loaded. Please reload the page.'"></script>
+</body>
+</html>

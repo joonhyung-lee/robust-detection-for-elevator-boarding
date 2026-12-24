@@ -1,0 +1,47 @@
+<!-- Stand-in robot made of simple shapes: a round base that cannot move sideways and a 5-joint arm.
+     It is NOT the GAEMI model used in the paper, which cannot be redistributed. -->
+<mujoco model="stand_in">
+  <compiler angle="radian" autolimits="true"/>
+  <default>
+    <geom contype="0" conaffinity="0" mass=".5"/>
+    <joint type="hinge" armature=".1" damping="5"/>
+  </default>
+  <worldbody>
+    <body name="mobile">
+      <geom name="wheels" type="cylinder" size=".19 .04" pos="0 0 .045" rgba=".15 .17 .20 1" mass="10"/>
+      <geom name="trunk" type="cylinder" size=".235 .20" pos="0 0 .29" rgba=".95 .96 .97 1" mass="20"/>
+      <geom name="belt" type="cylinder" size=".237 .012" pos="0 0 .45" rgba=".10 .62 .60 1"/>
+      <geom name="column" type="cylinder" size=".15 .22" pos="0 0 .70" rgba=".95 .96 .97 1" mass="5"/>
+      <geom name="deck" type="cylinder" size=".20 .02" pos="0 0 .93" rgba=".10 .62 .60 1"/>
+      <geom name="eye" type="box" size=".012 .05 .018" pos=".158 0 .84" rgba=".08 .09 .11 1"/>
+      <site name="front" pos=".172 0 .84" quat=".99281 0 -.11971 0"/>
+      <body name="shoulder" pos=".10 0 1.02">
+        <joint name="arm1" axis="0 0 1" range="-2.3 2.3"/>
+        <geom name="shoulder" type="cylinder" size=".045 .035" pos="0 0 -.035" rgba=".22 .25 .29 1"/>
+        <body name="upper">
+          <joint name="arm2" axis="0 1 0" range="-1.4 1.6"/>
+          <geom name="upper" type="capsule" size=".030" fromto="0 0 0 0 0 .33" rgba=".95 .96 .97 1"/>
+          <body name="fore" pos="0 0 .33">
+            <joint name="arm3" axis="0 1 0" range="-1.2 1.7"/>
+            <geom name="elbow" type="cylinder" size=".036 .036" euler="1.5708 0 0" rgba=".10 .62 .60 1"/>
+            <geom name="fore" type="capsule" size=".025" fromto="0 0 0 .285 0 0" rgba=".95 .96 .97 1"/>
+            <body name="wrist" pos=".32 0 0">
+              <joint name="arm4" axis="0 1 0" range="-1.8 1.8"/>
+              <geom name="wrist" type="sphere" size=".029" rgba=".22 .25 .29 1"/>
+              <body name="hand" pos=".04 0 0">
+                <joint name="arm5" axis="0 0 1" range="-1.9 1.9"/>
+                <geom name="hand" type="capsule" size=".018" fromto="0 0 0 .03 0 0" rgba=".22 .25 .29 1"/>
+                <geom name="camera" type="box" size=".010 .026 .009" pos=".008 0 .034" rgba=".08 .09 .11 1"/>
+                <site name="wrist" pos=".020 0 .034" quat=".99619 0 -.08716 0"/>
+                <geom name="finger" type="capsule" size=".006" fromto=".04 0 0 .094 0 0" rgba=".10 .62 .60 1" mass=".01"/>
+                <body name="tool" pos=".10 0 0">
+                  <geom name="tip" type="sphere" size=".006" rgba=".22 .25 .29 1" mass=".001" contype="1" conaffinity="1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
