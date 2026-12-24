@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
@@ -26,627 +26,184 @@
   <!-- Keywords for your paper to be indexed by-->
   <meta name="keywords" content="elevator boarding, mobile manipulator, object detection, class imbalance, indoor robot navigation, YOLOv7, ACPR 2023">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
   <title>Robust Detection for Autonomous Elevator Boarding using a Mobile Manipulator</title>
-  <link rel="icon" type="image/x-icon" href="assets/images/rilab.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="assets/css/bulma.min.css">
-  <link rel="stylesheet" href="assets/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="assets/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="assets/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="assets/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="assets/js/fontawesome.all.min.js"></script>
-  <script src="assets/js/bulma-carousel.min.js"></script>
-  <script src="assets/js/bulma-slider.min.js"></script>
-  <script src="assets/js/index.js"></script>
-
-  <!-- Include MathJax Library -->
-  <script type="text/javascript" async
-    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-    </script>
-
-  <!-- model viewer -->
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
-
-  <!-- MathJax Configuration -->
-  <script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-      tex2jax: {
-        inlineMath: [['\\(', '\\)']],
-        displayMath: [['$$', '$$']],
-        processEscapes: true,
-      },
-      "HTML-CSS": { availableFonts: ["TeX"] },
-      showMathMenu: false,
-    });
-  </script>
+  <link rel="icon" type="image/png" href="assets/images/rilab.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #16181c; background: #fff; font: 400 16px/1.65 Montserrat, "Helvetica Neue", Arial, sans-serif; }
+    header, section, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 56px; text-align: center; }
+    h1 { max-width: 820px; margin: 0 auto 20px; font-size: clamp(26px, 4.4vw, 38px); font-weight: 500; line-height: 1.25; }
+    h2 { margin: 0 0 16px; padding-top: 56px; font-size: 25px; font-weight: 500; }
+    h3 { margin: 32px 0 6px; font-size: 17px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: #1c5fa8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header p { margin: 0 0 4px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 32px; }
+    nav a { padding: 6px 18px; color: #16181c; border: 1px solid #c9ced5; border-radius: 6px; }
+    nav a:hover { background: #f3f5f7; text-decoration: none; }
+    :focus-visible { outline: 2px solid #1c5fa8; outline-offset: 2px; }
+    img, video { display: block; width: 100%; height: auto; }
+    figure { margin: 24px 0; }
+    figcaption, caption { color: #565c65; font-size: 14px; line-height: 1.5; }
+    figcaption { margin-top: 10px; }
+    .wide { max-width: 1200px; }
+    .pair { display: grid; grid-template-columns: 2fr 3fr; gap: 40px; align-items: end; }
+    .pair img { max-height: 420px; object-fit: contain; }
+    .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 32px; margin: 24px 0; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; border-top: 1.5px solid #16181c; border-bottom: 1.5px solid #16181c; font-size: 14.5px; }
+    caption { padding-bottom: 8px; text-align: left; }
+    th { font-weight: 600; border-bottom: 1px solid #16181c; }
+    th, td { padding: 6px 10px 6px 0; text-align: left; vertical-align: top; }
+    .number { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+    iframe { display: block; width: 100%; height: 720px; border: 0; }
+    pre { overflow-x: auto; padding: 16px; background: #f5f6f8; border-radius: 6px; font-size: 13px; line-height: 1.5; }
+    footer { margin-top: 56px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid #dfe3e8; color: #565c65; font-size: 13px; }
+    @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } header { padding-top: 32px; } h2 { padding-top: 40px; } }
+  </style>
 </head>
 
 <body>
+  <header>
+    <h1>Robust Detection for Autonomous Elevator Boarding using a Mobile Manipulator</h1>
+    <p><a href="https://seungyounshin.github.io/">Seungyoun Shin</a><sup>1</sup>, <a href="https://www.linkedin.com/in/joonhyung-%E2%80%8Dlee-2875a8219/">Joonhyung Lee</a><sup>1</sup>, <a href="https://junhyug.github.io/">Junhyug Noh</a><sup>2</sup>, <a href="https://sites.google.com/view/sungjoon-choi/home?authuser=0">Sungjoon Choi</a><sup>1</sup></p>
+    <p><sup>1</sup>Korea University, <sup>2</sup>Ewha Womans University</p>
+    <p>Accepted at ACPR 2023</p>
+    <nav aria-label="Resources">
+      <a href="https://link.springer.com/chapter/10.1007/978-3-031-47634-1_2">Paper</a>
+      <a href="https://github.com/joonhyung-lee/robust-detection-for-elevator-boarding">Code</a>
+      <a href="https://youtu.be/LWfnW0z0aAs">Video</a>
+      <a href="#interactive-demo">Demo</a>
+    </nav>
+  </header>
 
+  <main>
+    <section>
+      <video id="tree" poster="assets/images/teaser.png" autoplay controls muted loop playsinline>
+        <source src="assets/videos/teaser.mp4" type="video/mp4">
+      </video>
+    </section>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Robust Detection for Autonomous Elevator Boarding using a Mobile
-              Manipulator</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <a href="https://seungyounshin.github.io/" target=" _blank">Seungyoun Shin</a><sup>1</sup>,
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/joonhyung-%E2%80%8Dlee-2875a8219/" target="_blank">Joonhyung
-                    Lee</a><sup>1</sup>,
-            </div>
-            <div class="is-size-5 publication-authors">
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>Indoor robots are increasingly deployed across a range of sectors, yet navigating multi-level buildings by elevator remains largely unexplored. Successful operation requires accurate perception of the elevator state. We present a robotic system that recognizes this state, actuates the buttons and boards the elevator. To counteract the loss of detection performance caused by class imbalance and limited data, we train YOLOv7 with augmentation strategies that address class imbalance and label dependency in real-world datasets.</p>
+    </section>
 
-              <span class="author-block">
-                <a href="https://junhyug.github.io/" target="_blank">Junhyug Noh</a><sup>2</sup>,
-                <span class="author-block">
-                  <a href="https://sites.google.com/view/sungjoon-choi/home?authuser=0" target="_blank">Sungjoon
-                    Choi</a><sup>1</sup>
-                </span>
-            </div>
+    <section id="interactive-demo" class="wide">
+      <h2>Interactive Demo</h2>
+      <p>Select a destination floor. Drag to rotate the view.</p>
+      <iframe src="./demo/" title="Interactive elevator trip" loading="lazy"></iframe>
+    </section>
 
-            <div class="is-size-5 publication-authors" style="text-align: center;">
-              <span class="author-block">Korea University<sup>1</sup><br></span>
-              <h2></h2>
-              <span class="author-block">Ewha Womans University<sup>2</sup><br></span>
-            </div>
+    <section id="problem">
+      <h2>Problem Formulation</h2>
+      <p>Given an onboard camera image, the robot estimates the elevator state and the location of the button to press. We define a single label superset that covers the elevators of all seven data collection sites.</p>
+      <div class="scroll"><table>
+        <caption>Label superset. The first four rows are predicted by detection, the last by instance segmentation.</caption>
+        <thead><tr><th>Category</th><th>Values</th></tr></thead>
+        <tbody>
+          <tr><td>Elevator door</td><td>Opened, moving, closed</td></tr>
+          <tr><td>Current robot floor</td><td>B6, &hellip;, B1, 1, &hellip;, 63</td></tr>
+          <tr><td>Current elevator floor (outside, inside)</td><td>B6, &hellip;, B1, 1, &hellip;, 63</td></tr>
+          <tr><td>Elevator direction (outside, inside)</td><td>Up, down, none</td></tr>
+          <tr><td>Elevator button (outside, inside)</td><td>Up, down, B6, &hellip;, B1, 1, &hellip;, 63</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top: 20px">Three properties of the data make this estimation difficult.</p>
+      <ul>
+        <li><strong>Heterogeneous notation.</strong> Floor names, direction symbols and arrival signals differ between buildings.</li>
+        <li><strong>Small objects.</strong> A floor indicator of 9 &times; 21 pixels in a 1920 &times; 1080 image is reduced to 3 &times; 7 pixels at the 640 &times; 360 inference resolution.</li>
+        <li><strong>Class imbalance and label dependency.</strong> Door labels dominate the dataset, whereas many floor labels are rare and co-occur with them.</li>
+      </ul>
+    </section>
 
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- Arxiv PDF link -->
-                <span class="link-block">
-                  <a href="https://link.springer.com/chapter/10.1007/978-3-031-47634-1_2" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span>
+    <section id="method" class="wide">
+      <h2>Method</h2>
+      <figure id="framework">
+        <img src="assets/images/method.png" width="3200" height="2060" alt="Left: a SLAM map and the robot cameras. Right: one camera image feeds a detection network, which yields the elevator status for boarding, and a segmentation network, which yields the button mask for pressing. Below: labeled image, patch, patch-blur and four diffusion in-painting examples.">
+        <figcaption>System overview, illustrated in simulation. The map and the in-painting examples are drawn for illustration.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h3>Perception</h3>
+      <p>A YOLOv7 detector predicts the door state, floor and direction. An instance segmentation model predicts a mask for every button.</p>
+      <h3>Dataset augmentation</h3>
+      <p><em>Patch</em> divides each image into nine 640 &times; 360 crops, which preserves the resolution of small indicators. <em>Patch-blur</em> additionally blurs frequent objects and removes their labels, which reduces class imbalance and label dependency. <em>Diffusion in-painting</em> masks a target region and synthesizes scarce labels with Stable Diffusion.</p>
+      <h3>Navigation and manipulation</h3>
+      <p>The robot localizes itself in a SLAM map and navigates to the button pose and the boarding pose. The center of the target button mask is converted to a 3D point, and inverse kinematics yields the arm motion. Boarding starts once the door is detected as open.</p>
+      <h3>Onboard inference</h3>
+      <p>The detector is converted from PyTorch to ONNX and to a 16-bit TensorRT engine. Inference takes 8&ndash;13 ms per image (75&ndash;125 FPS) on a Jetson AGX Xavier. All modules communicate through ROS 2.</p>
+    </section>
 
-                <!-- Supplementary PDF link -->
-                <!-- <span class="link-block">
-                      <a href="assets/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span> -->
-
-                <!-- Github link -->
-                <span class="link-block">
-                  <a href="https://github.com/joonhyung-lee/robust-detection-for-elevator-boarding" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- ArXiv abstract Link -->
-                <!-- <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span> -->
-
-                <!-- Video Link -->
-                <span class="link-block">
-                  <a href="https://github.com/joonhyung-lee/robust-detection-for-elevator-boarding" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                    </span>
-                    <span>Video</span>
-                  </a>
-                </span>
-
-              </div>
-            </div>
-          </div>
-        </div>
+    <section id="experiments">
+      <h2>Experiments</h2>
+      <h3>Setup</h3>
+      <p>Experiments use GAEMI, a non-holonomic mobile base with a 5-DoF arm, a wrist-mounted ZED camera, a front RGB camera and a 2D LiDAR. All trials took place on the sixth floor of Woojung Hall of Informatics, Korea University.</p>
+      <div class="pair">
+        <figure><img src="assets/images/fig_robot.jpg" alt="GAEMI robot with its arm, cameras, LiDAR and base labeled" loading="lazy"><figcaption>GAEMI mobile manipulator.</figcaption></figure>
+        <figure><img src="assets/images/fig_map.jpg" alt="Occupancy map with the home, button and boarding poses and the elevator" loading="lazy"><figcaption>Occupancy map of the test site with the target poses.</figcaption></figure>
       </div>
-    </div>
-  </section>
-  <hr>
-
-  <!-- Teaser video-->
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="hero-body">
-        <video poster="" id="tree" autoplay controls muted loop height="100%">
-          <!-- Your video here -->
-          <source src="assets/videos/demo.mp4" type="video/mp4">
-        </video>
-        <h2 class="subtitle" style="text-align: left;">
-          Our framework is an approach to enable indoor robots to navigate multi-level structures through elevators. Our system accurately perceives elevator states, pushes buttons, and executes boarding sequences using only image sensors. We address challenges like class imbalance and label dependency in real-world datasets using specialized YOLOv7 training techniques.
-        </h2>
+      <h3>Datasets</h3>
+      <figure><img src="assets/images/fig_datasets.jpg" alt="Example images with labels from both datasets" loading="lazy"><figcaption>(a) Indicator dataset with bounding boxes. (b) Button dataset with instance masks.</figcaption></figure>
+      <figure><img src="assets/images/fig_class_imbalance.jpg" alt="Bar chart of label counts for the original, patch and patch-blur datasets" loading="lazy"><figcaption>Label counts of the indicator dataset before and after augmentation.</figcaption></figure>
+      <h3>Results</h3>
+      <div class="tables">
+        <table>
+          <caption>Indicator dataset</caption>
+          <thead><tr><th>Method</th><th class="number">mAP@0.5</th><th class="number">Status acc.</th></tr></thead>
+          <tbody>
+            <tr><td>YOLOv7</td><td class="number">0.730</td><td class="number">0.813</td></tr>
+            <tr><td>+ patch</td><td class="number"><strong>0.784</strong></td><td class="number">0.878</td></tr>
+            <tr><td>+ patch, blur</td><td class="number">0.779</td><td class="number"><strong>0.879</strong></td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>COCO-mini</caption>
+          <thead><tr><th>Dataset</th><th class="number">mAP@0.5</th><th class="number">mAP@0.95</th></tr></thead>
+          <tbody>
+            <tr><td>Base</td><td class="number">0.014</td><td class="number">0.007</td></tr>
+            <tr><td>Blur</td><td class="number"><strong>0.018</strong></td><td class="number"><strong>0.009</strong></td></tr>
+            <tr><td>Cutout</td><td class="number">0.012</td><td class="number">0.006</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Real robot, ten trials per task</caption>
+          <thead><tr><th>Task</th><th class="number">Success</th></tr></thead>
+          <tbody>
+            <tr><td>Go to button pose</td><td class="number">10/10</td></tr>
+            <tr><td>Press button</td><td class="number">9/10</td></tr>
+            <tr><td>Board elevator</td><td class="number">3/10</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-  </section>
+      <p>Patch augmentation raises status accuracy from 0.813 to 0.878. Adding blur yields a comparable result, and on COCO-mini blur outperforms both the baseline and cutout. On the robot, navigation and button pressing are reliable, whereas boarding succeeds in three of ten trials. Handling obstructions at the elevator door remains future work.</p>
+      <h3>Real-world demonstration</h3>
+      <figure>
+        <img src="assets/images/fig_demo.jpg" alt="Photographs of the robot going to the button, pressing it and boarding the elevator" loading="lazy">
+        <figcaption>(a) Going to the button pose, (b) pressing the button, (c) boarding.</figcaption>
+      </figure>
+      <video controls muted loop playsinline preload="metadata"><source src="assets/videos/demo.mp4" type="video/mp4"></video>
+    </section>
 
-  <!-- Paper abstract -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              Indoor robots are becoming increasingly prevalent across a range of sectors, but the challenge of
-              navigating multi-level structures through elevators remains largely uncharted. For a robot to operate
-              successfully, it's pivotal to have an accurate perception of elevator states. This paper presents a robust
-              robotic system, tailored to interact adeptly with elevators by discerning their status, actuating buttons,
-              and boarding seamlessly. Given the inherent issues of class imbalance and limited data, we utilize the
-              YOLOv7 model and adopt specific strategies to counteract the potential decline in object detection
-              performance. Our method effectively confronts the class imbalance and label dependency observed in
-              real-world datasets, Our method effectively confronts the class imbalance and label dependency observed in
-              real-world datasets, offering a promising approach to improve indoor robotic navigation systems.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End paper abstract -->
+    <section id="citation">
+      <h2>Citation</h2>
+      <pre><code>@inproceedings{shin2023robust,
+  title={Robust Detection for Autonomous Elevator Boarding using a Mobile Manipulator},
+  author={Shin, Seungyoun and Lee, Joonhyung and Noh, Junhyug and Choi, Sungjoon},
+  booktitle={Pattern Recognition (ACPR 2023)},
+  series={Lecture Notes in Computer Science},
+  pages={15--28},
+  publisher={Springer},
+  year={2023},
+  doi={10.1007/978-3-031-47634-1_2}
+}</code></pre>
+    </section>
+  </main>
 
-  <!-- Framework Overview -->
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container">
-        <h2 class="title is-3">Framework</h2>
-        <div id="framework">
-          <img src="assets/images/fig_procedures.png" alt="Autonomous elevator boarding framework" width="70%" style="display: block; margin: 0 auto;"/>
-          <h2 class="content has-text-justified" style="text-align: left;">
-            An overview of the autonomous elevator boarding process. The procedure is divided into two main categories: (a) button-pushing operations and (b) elevator boarding, which encompass tasks such as path planning, object detection, and interaction. Our GAEMI robot uses a comprehensive perception system to recognize elevator states and interact with them seamlessly.
-          </h2>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End of Framework Overview -->
-
-  <!-- Robot Description -->
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container">
-        <h2 class="title is-3">Robot Platform</h2>
-        
-        <!-- 이미지는 두 컬럼으로 배치 -->
-        <div class="columns">
-          <div class="column is-half">
-            <div style="text-align: center;">
-              <img src="assets/images/fig_robot.png" alt="GAEMI Robot" style="width: 65%;">
-              <figcaption class="content is-small has-text-centered">
-                <strong>GAEMI Robot:</strong> A sophisticated mobile manipulator equipped with a 5DoF robotic arm and a ZED camera.
-              </figcaption>
-            </div>
-          </div>
-          <div class="column is-half">
-            <div style="text-align: center;">
-              <img src="assets/images/fig_button_push_demo.png" alt="GAEMI Robot" style="width: 50%;">
-              <figcaption class="content is-small has-text-centered">
-                <strong>Button Pushing Demo:</strong> The robot navigates to the button position and pushes the button.
-              </figcaption>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 텍스트는 단일 컬럼으로 배치 -->
-        <div class="columns">
-          <div class="column is-full">
-            <div class="content has-text-justified">
-              <p>
-                <strong>GAEMI</strong> is a sophisticated mobile manipulator equipped with a 5DoF robotic arm and a ZED camera. Its non-holonomic base features a 2D LiDAR sensor for obstacle detection and localization within a mapped environment. Additionally, GAEMI has a forward-facing RGB camera that serves as the primary sensor for our elevator perception system. This setup enables GAEMI to navigate complex indoor environments, detect elevator states, and interact with control panels effectively.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End of Robot Description -->
-
-  <!-- Module Explanations -->
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container">
-        <h2 class="title is-3">Perception System</h2>
-        <div id="module" class="columns">
-
-          <!-- First Column -->
-          <div class="column is-half">
-            <h2 class="subtitle">Label Superset and Status Perception</h2>
-            <div class="item">
-              <div style="text-align: center;">
-              <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth" style="width: 95%;">
-                <thead>
-                  <tr>
-                    <th>Category</th>
-                    <th>Parameters</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Elevator Door</td>
-                    <td>Opened, Moving, Closed</td>
-                  </tr>
-                  <tr>
-                    <td>Current Robot Floor</td>
-                    <td>B6, B5, ..., B1, 1, ..., 63</td>
-                  </tr>
-                  <tr>
-                    <td>Current Elevator Floor (Outside/Inside)</td>
-                    <td>B6, B5, ..., B1, 1, ..., 63</td>
-                  </tr>
-                  <tr>
-                    <td>Current Elevator Direction (Outside/Inside)</td>
-                    <td>Up, Down, None</td>
-                  </tr>
-                  <tr class="has-background-grey-lighter">
-                    <td>Elevator Button (Outside/Inside)</td>
-                    <td>Up, Down, B6, B5, ..., B1, 1, ..., 63</td>
-                  </tr>
-                </tbody>
-              </table>
-              </div>
-              <figcaption class="content is-small has-text-centered">
-                <strong>Label Superset:</strong> White rows represent labels processed by the indicator detection module, while the gray row indicates labels handled by the button detection module using instance segmentation.
-              </figcaption>
-              <p>
-                  The primary objective of our perception system is to ascertain the elevator's status, including door state, current floor, and location. We defined a comprehensive label superset covering all possible scenarios across diverse sites, enabling the robot to make decisions and navigate intricate environments effectively. This is essential for seamless navigation and interaction with elevator systems.
-              </p>
-            </div>
-          </div>
-
-          <!-- Second Column -->
-          <div class="column is-half">
-            <h2 class="subtitle">Addressing Class Imbalance & Small Object Detection</h2>
-            <div class="item item-video1">
-              <figure class="video-container">
-                <img src="assets/images/fig_class_imbalance.png" alt="Class Imbalance & Small Object Detection" style="width: 100%;">
-                <figcaption class="video-caption" style="text-align: left; margin-left: 50px;">
-                  Our augmentation strategy addresses three key challenges in elevator perception through a systematic approach:
-                  <ol style="margin-top: 0.5em !important; margin-bottom: 0.5em !important; list-style-type: disc;">
-                    <li><strong style="color: #FACB5E">Original Dataset:</strong> We start with the base dataset of elevator scenes.</li>
-                    <li><strong style="color: #7D7C78">Patch Augmentation:</strong> By cropping high-resolution sections of original images, we enhance the detection of small indicators like floor numbers and buttons.</li>
-                    <li><strong style="color: #0A224B">Patch-Blur Augmentation:</strong> We selectively blur frequent objects (e.g., elevator doors) in the high-resolution images and remove their labels, effectively addressing class imbalance and label dependency issues.</li>
-                  </ol>
-                  This multi-step approach increases dataset diversity while maintaining detection accuracy for critical elevator components.
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-  </section>
-  <!-- End of module explanations -->
-
-  <!-- Dataset Section -->
-  <section class="hero is-small">
-    <div class="hero-body">
-    <div class="container">
-        <h2 class="title is-3">Datasets</h2>
-        
-        <!-- 이미지와 텍스트를 포함하는 두 컬럼 -->
-        <div class="columns">
-          <div class="column is-full">
-            <div style="text-align: center;">
-              <img src="assets/images/fig_datasets.png" alt="Indicator Dataset" style="width: 50%;">
-              <figcaption class="content is-small has-text-centered">
-                <strong>(a) Indicator dataset:</strong> Object detection dataset tailored to capture the basic status of an elevator. <br>
-                <strong>(b) Button dataset:</strong> Instance segmentation dataset designed to identify points of interaction.
-              </figcaption>
-        </div>
-        </div>
-      </div>
-
-        <!-- 단일 컬럼 설명 텍스트 -->
-      <div class="columns">
-          <div class="column is-full">
-            <div class="content has-text-justified">
-              <p>
-                We developed two complementary datasets for our elevator interaction system. The <strong>(a) Indicator dataset</strong> is tailored to capture the basic status of an elevator, including door state, current floor indicators, and directional signals. This object detection dataset provides the fundamental situational awareness needed for decision-making.
-              </p>
-              <p>
-                The <strong>(b) Button dataset</strong> is an instance segmentation dataset designed to identify precise points of interaction between the robot and the elevator, facilitating successful task execution. This dataset includes pixel-level masks for elevator buttons, enabling the robot to accurately locate and interact with control panels. Together, these datasets provide the comprehensive perception capabilities required for autonomous elevator navigation.
-              </p>
-        </div>
-      </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End of Dataset Section -->
-
-  <!-- Results -->
-  <section class="hero is-small" style="margin-bottom: 35px;">
-    <div class="hero-body">
-      <div class="container">
-        <h2 class="title is-3">Results</h2>
-        
-        <!-- Three column layout for tables -->
-        <div class="columns">
-          <!-- First column -->
-          <div class="column is-one-third">
-            <div style="text-align: center;">
-              <h3 class="subtitle has-text-centered">COCO-mini Evaluation</h3>
-              <table class="table is-bordered is-striped is-narrow is-hoverable" style="margin: 0 auto; width: 95%;">
-                <thead>
-                  <tr>
-                    <th>Dataset</th>
-                    <th>mAP@0.5</th>
-                    <th>mAP@0.95</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>COCO-mini (base)</td>
-                    <td>0.014</td>
-                    <td>0.007</td>
-                  </tr>
-                  <tr>
-                    <td>COCO-blur</td>
-                    <td>0.018</td>
-                    <td>0.009</td>
-                  </tr>
-                  <tr>
-                    <td>COCO-cutout</td>
-                    <td>0.012</td>
-                    <td>0.006</td>
-                  </tr>
-                </tbody>
-              </table>
-              <figcaption class="content is-small has-text-centered">
-                <strong>COCO-mini Evaluation:</strong> <br> Comparison of mAP scores on COCO-mini variations.
-              </figcaption>
-            </div>
-          </div>
-          
-          <!-- Second column -->
-          <div class="column is-one-third">
-            <div style="text-align: center;">
-              <h3 class="subtitle has-text-centered">Indicator Dataset</h3>
-              <table class="table is-bordered is-striped is-narrow is-hoverable" style="margin: 0 auto; width: 95%;">
-                <thead>
-                  <tr>
-                    <th>Method</th>
-                    <th>mAP@0.5</th>
-                    <th>Status Accuracy</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>YOLOv7</td>
-                    <td>0.730</td>
-                    <td>0.813</td>
-                  </tr>
-                  <tr>
-                    <td>YOLOv7 + patch</td>
-                    <td>0.784</td>
-                    <td>0.878</td>
-                  </tr>
-                  <tr class="has-background-grey-lighter">
-                    <td>YOLOv7 + patch + blur</td>
-                    <td>0.779</td>
-                    <td>0.879</td>
-                  </tr>
-                </tbody>
-              </table>
-              <figcaption class="content is-small has-text-centered">
-                <strong>Indicator Dataset Performance:</strong> <br> Experimental results on Indicator dataset.
-              </figcaption>
-            </div>
-          </div>
-          
-          <!-- Third column -->
-          <div class="column is-one-third">
-            <div style="text-align: center;">
-              <h3 class="subtitle has-text-centered">Real-world Results</h3>
-              <table class="table is-bordered is-striped is-narrow is-hoverable" style="margin: 0 auto; width: 95%;">
-                <thead>
-                  <tr>
-                    <th>Task</th>
-                    <th>Success Rate</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>GOTO BUTTON POSE</td>
-                    <td>10/10</td>
-                  </tr>
-                  <tr>
-                    <td>BUTTON PUSHING</td>
-                    <td>9/10</td>
-                  </tr>
-                  <tr>
-                    <td>ELEVATOR BOARDING</td>
-                    <td>3/10</td>
-                  </tr>
-                </tbody>
-              </table>
-              <figcaption class="content is-small has-text-centered">
-                <strong>Real-world Experiment Results:</strong> <br> Success rates of three tasks executed by the robot over ten trials each.
-              </figcaption>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Single column for map image -->
-        <div class="columns" style="margin-top: 30px;">
-          <div class="column is-full">
-            <div style="text-align: center;">
-              <img src="assets/images/fig_map.png" alt="Occupancy Map" style="width: 40%; margin: 0 auto;">
-              <figcaption class="content is-small has-text-centered">
-                <strong>Occupancy Map:</strong> This figure illustrates the constructed occupancy map of the 6th floor of Woojung Hall of Informatics at Korea University, which serves as the operational landscape for all our real-world robot experiments.
-              </figcaption>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Single column for explanation text -->
-        <div class="columns">
-          <div class="column is-full">
-            <div class="content has-text-justified" style="margin-top: 0px;">
-              <p>
-                Our experimental results validate the effectiveness of our approach in addressing label dependency and small object detection challenges. The COCO-mini evaluation demonstrates that our blur augmentation technique outperforms both the baseline and cutout methods. On the Indicator dataset, our patch augmentation significantly improved accuracy (mAP@0.5: 0.784, Status Accuracy: 0.878) compared to the baseline, while adding blur augmentation maintained high accuracy while addressing class imbalance.
-              </p>
-              <p>
-                In real-world robot operations conducted at Korea University, we evaluated three critical tasks with varying success rates: 100% for navigation, 90% for button pushing, and 30% for elevator boarding over ten trials each. The lower success rate in elevator boarding indicates areas for future improvement, particularly in handling potential obstructions at the elevator door.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </section>
-  <!-- End of Results -->
-
-  <!-- Demonstration Section -->
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container">
-        <h2 class="title is-3">Real-World Demonstration</h2>
-        <div class="columns is-centered">
-          <div class="column is-full">
-            <div style="text-align: center;">
-              <img src="assets/images/fig_demo.png" alt="System Demonstration" style="width: 90%;">
-            </div>
-            <figcaption class="content is-small has-text-centered">
-              <strong>Demonstration of our integrated robotic system:</strong> A comprehensive illustration of the robot successfully performing tasks within a real-world indoor environment.
-            </figcaption>
-            <div class="content has-text-justified">
-              <p>
-                Our final demonstration showcases the GAEMI robot navigating and interacting with elevators in the Woojung Hall of Informatics at Korea University. The system integrates all components - perception, planning, and control - to enable autonomous multi-floor navigation. The robot successfully detects elevator status, navigates to the appropriate position, interacts with buttons, and boards/exits elevators with high reliability. This real-world demonstration validates the practical applicability of our approach for indoor service robots operating in multi-level environments.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End of Demonstration Section -->
-
-  <!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>
-        @inproceedings{shin2023robust,
-          title={Robust Detection for Autonomous Elevator Boarding using a Mobile Manipulator},
-          author={Shin, Seungyoun and Lee, Joonhyung and Noh, Junhyug and Choi, Sungjoon},
-          booktitle={Link Springer},
-          year={2023}
-        }
-      </code></pre>
-    </div>
-  </section>
-  <!--End BibTex citation -->
-
-
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-
-            <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-                target="_blank">Academic Project Page Template</a> which was adopted from the <a
-                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the of this website, we just ask that you link back to this page in the footer.
-              <br> This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
+  <footer>Based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> and <a href="https://nerfies.github.io">Nerfies</a>. Licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
 </body>
-
-<script>
-
-  timeoutIds = [];
-
-  function populateDemo(imgs, num) {
-    // Get the expanded image
-    var expandImg = document.getElementById("expandedImg-" + num);
-    // Get the image text
-    var imgText = document.getElementById("imgtext-" + num);
-    var answer = document.getElementById("answer-" + num);
-
-    // Use the same src in the expanded image as the image being clicked on from the grid
-    expandImg.src = imgs.src.replace(".png", ".mp4");
-    var video = document.getElementById('demo-video-' + num);
-    // or video = $('.video-selector')[0];
-    video.pause()
-    video.load();
-    video.play();
-    video.removeAttribute('controls');
-
-    console.log(expandImg.src);
-    // Use the value of the alt attribute of the clickable image as text inside the expanded image
-    var qa = imgs.alt.split("[sep]");
-    imgText.innerHTML = qa[0];
-    answer.innerHTML = "";
-    // Show the container element (hidden with CSS)
-    expandImg.parentElement.style.display = "block";
-    for (timeoutId of timeoutIds) {
-      clearTimeout(timeoutId);
-    }
-
-    // NOTE (wliang): Modified from original to read from file instead
-    fetch(qa[1])
-      .then(response => response.text())
-      .then(contents => {
-        // Call the processData function and pass the contents as an argument
-        typeWriter(contents, 0, qa[0], num);
-      })
-      .catch(error => console.error('Error reading file:', error));
-  }
-
-  function typeWriter(txt, i, q, num) {
-    var imgText = document.getElementById("imgtext-" + num);
-    var answer = document.getElementById("answer-" + num);
-    if (imgText.innerHTML == q) {
-      for (let k = 0; k < 5; k++) {
-        if (i < txt.length) {
-          if (txt.charAt(i) == "\\") {
-            answer.innerHTML += "\n";
-            i += 1;
-          } else {
-            answer.innerHTML += txt.charAt(i);
-          }
-          i++;
-        }
-      }
-      hljs.highlightAll();
-      timeoutIds.push(setTimeout(typeWriter, 1, txt, i, q, num));
-    }
-  }
-
-</script>
 
 </html>
