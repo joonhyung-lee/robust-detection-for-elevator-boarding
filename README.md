@@ -16,29 +16,31 @@ You need [uv](https://docs.astral.sh/uv/). It installs the Python packages on th
 ```sh
 git clone --single-branch https://github.com/joonhyung-lee/robust-detection-for-elevator-boarding.git
 cd robust-detection-for-elevator-boarding
-uv run view.py     # replay the recorded trips in mjlab and Viser
+uv run view.py     # replay the recorded episodes in mjlab and Viser
 ```
 
-Open <http://127.0.0.1:8080>, choose a floor, and drag to look around.
+Open <http://127.0.0.1:8080>, choose a floor, and drag to look around. The two images at the top left are the robot's wrist and base cameras. Their boxes and masks come from the simulator.
 
-To simulate the trips again, run `uv run sim.py`, or `uv run sim.py 4` for one floor. The web demo also runs locally: `python3 -m http.server --bind 127.0.0.1 -d demo 8000`.
+To simulate the episodes again, run `uv run sim.py`, or `uv run sim.py 4` for one floor. The web demo also runs locally: `python3 -m http.server --bind 127.0.0.1 -d demo 8000`.
 
 ## Method
 
 ![One camera image feeds a detection branch for boarding and a segmentation branch for pressing buttons, trained with augmented images](assets/method.png)
 
-- **Detection** reads the floor, direction and door state. The robot boards when the door is open.
-- **Segmentation** finds the button. Its center becomes a 3D point, and inverse kinematics (IK) moves the arm there.
-- **Dataset augmentation** covers patch, patch-blur and diffusion in-painting images.
-- **On the robot**, YOLOv7 runs as a 16-bit TensorRT engine at 75–125 FPS on a Jetson AGX Xavier. ROS 2 connects it with SLAM, navigation and IK.
-
-### Why it is hard
-
-| Difficulty | What happens | Answer |
-|---|---|---|
-| Every building differs | Floors read B1, G or 1F. Directions are arrows, text or lamps | One label set shared by data from 7 sites |
-| Indicators are tiny | A 9 × 21 px digit shrinks to 3 × 7 px at the 640 × 360 network input | Nine 640 × 360 patches at full resolution |
-| Labels are imbalanced | Doors are in most images, many floors are rare | Patch-blur hides frequent objects, diffusion in-painting adds scarce labels |
+- **Perception**
+  - **Detection** (YOLOv7)
+    - Reads the floor, direction and door state
+    - The robot boards when the door is open
+  - **Segmentation**
+    - Finds the button and lifts its center to a 3D point
+    - Inverse kinematics (IK) moves the arm to that point
+- **Dataset augmentation**
+  - Patch
+  - Patch-blur
+  - Diffusion in-painting
+- **Deployment**
+  - 16-bit TensorRT engine, 75–125 FPS on a Jetson AGX Xavier
+  - ROS 2 connects perception with SLAM, navigation and IK
 
 ## Results
 
@@ -53,15 +55,6 @@ To simulate the trips again, run `uv run sim.py`, or `uv run sim.py 4` for one f
 | Go to the button | 10/10 |
 | Press the button | 9/10 |
 | Board the elevator | 3/10 |
-
-## What is in this repository
-
-- `sim.py` runs the elevator trip in MuJoCo and checks it: no sideways motion, no collision, and both buttons pressed.
-- `view.py` replays the trips in [mjlab](https://github.com/mujocolab/mjlab)'s [Viser](https://viser.studio) scene.
-- `robot.xml` is a stand-in robot made of simple shapes. The GAEMI robot model from the paper cannot be redistributed.
-- `demo/` is the web viewer with the recorded trips.
-
-The pictures above are simulated. Their boxes and masks come from the simulator, not from the trained networks. The map and the in-painting examples are drawn for illustration. The trained networks and datasets are not included.
 
 ## Citation
 
